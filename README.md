@@ -1,4 +1,9 @@
 # CSED490M-01-PDL-BlogPost
+
+**[Read it live →](https://runetreestudio.github.io/CSED490M-01-PDL-BlogPost/)**
+
+[![The "Sculpting a surface" section: a six-neuron network, its output as a faceted bowl, and the same lines seen from above](docs/preview.png)](https://runetreestudio.github.io/CSED490M-01-PDL-BlogPost/)
+
 The role &amp; geometry of ReLU activation
 
 **Counting the pieces** is an interactive explainer on how a one-layer ReLU
