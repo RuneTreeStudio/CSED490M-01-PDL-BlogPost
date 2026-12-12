@@ -2,27 +2,21 @@
 
 The role &amp; geometry of ReLU activation
 
-**Counting the pieces** is an interactive blog post on how a one-layer ReLU
+**Counting the pieces** is an interactive BlogPost on how a one-layer ReLU
 network cuts the plane into flat pieces with straight lines.
 
-**[Read the blog post here →](https://runetreestudio.github.io/CSED490M-01-PDL-BlogPost/)**
+**[Read the BlogPost here →](https://runetreestudio.github.io/CSED490M-01-PDL-BlogPost/)**
 
 [![The "Sculpting a surface" section: a six-neuron network, its output as a faceted bowl, and the same lines seen from above](docs/preview.png)](https://runetreestudio.github.io/CSED490M-01-PDL-BlogPost/)
 
-## Run it locally
+## How to run it locally
 
-The page uses native ES modules, which browsers will not load from `file://`.
-Serve the folder instead:
+Clone the repo and serve from the root folder:
 
 ```sh
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
-
-## Publish
-
-There is no build step. On GitHub: **Settings → Pages → Deploy from a branch →
-`main` / root**. The empty `.nojekyll` file tells Pages to serve the files as they are.
 
 ## Layout
 
@@ -45,15 +39,6 @@ js/
   ui/                 scroll reveal and section tracking, the treasure-map trail, the theme switch
 ```
 
-### How rendering works
+## AI Collaboration
 
-- One `requestAnimationFrame` loop (`js/lib/loop.js`) drives every redraw and
-  animation, and sleeps when nothing moves.
-- Changes mark only the views they affect (`invalidate(page, V.lift)`), so a
-  turning surface doesn't rebuild the network diagram or caption every frame.
-- Sections far off screen aren't drawn until they come near the viewport.
-- Element sizes come from one shared `ResizeObserver`, so drawing never forces
-  a synchronous layout.
-- When lines change wholesale (adding a neuron, switching arrangement, moving
-  the D slider, bowl ↔ ridges), they glide to their new places
-  (`js/story/morph.js`); counts and tasks update immediately.
+This BlogPost was developped with help of AI agents, please find the detailed [AI collaboration report here](docs/AI%20Collaboration%20Report.pdf)
