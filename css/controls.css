@@ -1,0 +1,133 @@
+/* ==========================================================================
+   The exercise: a task, its reply, and the few controls a page needs
+   ========================================================================== */
+
+.task {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-style: italic;
+  margin: var(--gap-task) 0 0;
+  max-width: 60ch;
+}
+.task::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--terracotta);
+  transform: translateY(1px);
+  transition: background-color .25s, transform .25s;
+}
+.task.done::before { background: var(--terracotta); }
+
+.reply {
+  margin: 10px 0 0;
+  padding-left: var(--indent);
+  min-height: var(--reply-min);
+  max-width: 60ch;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s ease, transform .55s var(--ease-out);
+}
+.reply.show { opacity: 1; transform: none; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--controls-gap);
+  align-items: center;
+  margin-top: var(--gap-controls);
+  padding-left: var(--indent);
+}
+
+/* Buttons */
+.btn {
+  font: 500 15px/1 var(--serif);
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, opacity .2s, transform .15s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover:not(:disabled) { background: var(--paper-deep); border-color: var(--ink-soft); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Segmented choice */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+}
+.seg button {
+  font: 500 15px/1 var(--serif);
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color .25s var(--ease-out), color .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
+
+/* Range slider */
+.range {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-small);
+  width: 100%;
+}
+.range label { white-space: nowrap; min-width: 5.5em; font-variant-numeric: lining-nums tabular-nums; }
+
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  max-width: 260px;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--stone); }
+input[type=range]::-moz-range-track             { height: 4px; border-radius: 2px; background: var(--stone); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--edge);
+  transition: transform .2s var(--ease-spring);
+}
+input[type=range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--edge);
+  transition: transform .2s var(--ease-spring);
+}
+input[type=range]:hover::-webkit-slider-thumb,
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
+input[type=range]:hover::-moz-range-thumb,
+input[type=range]:active::-moz-range-thumb { transform: scale(1.15); }
+
+@media (max-width: 600px) {
+  .task, .controls { padding-left: 0; }
+}

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Layout: the book is one continuous scroll of sections, each a screen tall.
+   Wide screens: text on the left, the plate (figure) on the right.
+   ========================================================================== */
+
+.book { display: block; position: relative; }
+
+.page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.spread {
+  display: grid;
+  width: 100%;
+  min-height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spread-py) var(--spread-px);
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas:
+    ".    plate"
+    "head plate"
+    "text plate"
+    "act  plate"
+    ".    plate";
+  column-gap: clamp(32px, 5vw, 88px);
+}
+
+.head                 { grid-area: head; }
+.prose, .cover .body  { grid-area: text; }
+.act                  { grid-area: act; }
+.plate                { grid-area: plate; align-self: center; margin: 0; }
+
+.plate.single { justify-self: center; width: min(100%, max(58vh, 452px)); }
+.plate.relu   { justify-self: center; width: min(100%, max(72vh, 440px)); }
+
+.prose p, .lede {
+  margin: 0 0 var(--gap-p);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+/* Cover */
+.cover .lede { margin-top: var(--gap-lede); }
+
+.contents {
+  list-style: none;
+  padding: 0;
+  margin: var(--gap-toc) 0 0;
+  max-width: 24rem;
+}
+.contents a {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  align-items: baseline;
+  min-height: var(--toc-h);
+  padding: var(--toc-py) 0;
+  border-top: 1px solid var(--stone);
+  color: var(--ink);
+  text-decoration: none;
+}
+.contents li:last-child a { border-bottom: 1px solid var(--stone); }
+.contents .r { font-style: italic; color: var(--ink-soft); }
+.contents a:hover .t {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* The trail: a dotted treasure-map line weaving down through every section,
+   behind the content. Drawn by js/ui/trail.js. */
+.trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.trail path { fill: none; stroke: var(--terracotta); stroke-linecap: round; stroke-linejoin: round; }
+.trail .dots { stroke-width: 4; stroke-dasharray: .1 9; opacity: .85; }
+.trail .mark { stroke-width: 3; opacity: .85; transition: opacity .4s; }
+/* The mask path is stroked in terracotta too (not white): as a luminance mask
+   it lets the dots through at a little under half strength, which gives the
+   trail its soft, pencilled look in both themes. */
+.trail .reveal { stroke-width: 12; }
+
+/* One column */
+@media (max-width: 1100px) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "head" "text" "plate" "act";
+    max-width: 46rem;
+    row-gap: 22px;
+    padding-bottom: 40px;
+  }
+  .cover .spread { grid-template-areas: "head" "plate" "text"; }
+  .prose p:last-child { margin-bottom: 0; }
+  .plate { align-self: start; }
+  .plate.single { justify-self: start; width: min(100%, 62vh); }
+  .plate.relu   { justify-self: start; width: min(100%, 640px); }
+}

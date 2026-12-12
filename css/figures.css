@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Plates: the figures beside each page's text
+   ========================================================================== */
+
+/* Arrangements of views inside a plate */
+.views           { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); align-items: start; }
+.views.one       { grid-template-columns: minmax(0, 1fr); }
+.views.wide      { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.views.net3      { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr) minmax(0, 1fr); }
+.views.net2      { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); }
+.views.netsculpt { grid-template-columns: minmax(0, .6fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
+.views.netline   { grid-template-columns: minmax(0, .55fr) minmax(0, 1.6fr); align-items: end; }
+
+/* A view: a fixed-ratio box with a canvas or svg filling it */
+.fig {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: min(60vh, 600px);
+  contain: layout style;
+}
+.fig.netfig                  { aspect-ratio: 3 / 5; }
+.views.netline .fig.netfig   { aspect-ratio: 1 / 2; }
+.fig.relufig, .fig.linefig,
+.fig.chartfig                { aspect-ratio: 4 / 3; }
+
+.fig canvas, .fig svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fig canvas:focus-visible, .fig svg:focus-visible { outline: none; }
+.fig:has(canvas:focus-visible), .fig:has(svg:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+canvas[data-plan] { cursor: default; }
+/* Sideways drags turn the surface; vertical swipes still scroll the page */
+.fig canvas[data-lift] { cursor: grab; touch-action: pan-y; }
+
+.vlabel { margin: 8px 0 0; font-size: var(--fs-small); font-style: italic; color: var(--ink-soft); }
+
+figcaption {
+  margin-top: var(--gap-cap);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 64ch;
+  min-height: 4.5em;
+}
+figcaption > b { font-weight: 600; color: var(--ink); }
+figcaption .m, figcaption .code { color: var(--ink); }
+
+/* Every on-off pattern, under figure 5 */
+.census { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.census .c {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1 var(--mono);
+  letter-spacing: .06em;
+  transition: background-color .2s, border-color .2s, transform .2s var(--ease-out);
+}
+.census button.c { cursor: pointer; }
+.census button.c:hover, .census button.c.on { border-color: var(--ink); background: var(--paper-deep); }
+.census button.c.on { transform: translateY(-2px); }
+.census .c b { font-weight: 500; text-decoration: underline 2px var(--c); text-underline-offset: .32em; }
+.census .gone { border-style: dashed; color: var(--ink-soft); text-decoration: line-through 1.5px var(--ink-soft); }
+.census .gone b { text-decoration: none; }
+
+/* The network diagram */
+.net line { stroke-linecap: round; }
+.net .io { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.net text { font: italic 15px var(--serif); fill: var(--ink); }
+.net .hl { font-size: 13px; fill: var(--ink-soft); }
+
+/* Figure 1: the ReLU */
+svg[data-relu] { cursor: ew-resize; touch-action: none; }
+.relu-g .off   { fill: var(--tint0); }
+.relu-g .on    { fill: color-mix(in srgb, var(--tint1) 72%, var(--tint0)); }
+.relu-g .grid  { stroke: var(--stone); }
+.relu-g .axis  { stroke: var(--edge); stroke-width: 1; }
+.relu-g .cut   { stroke: var(--terracotta); stroke-width: 2.4; }
+.relu-g .curve { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.relu-g .guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.relu-g .handle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.2; }
+.relu-g .pt    { fill: var(--ink); }
+.relu-g text   { font: 13px var(--serif); fill: var(--ink-soft); font-variant-numeric: lining-nums; }
+.relu-g .note  { font-style: italic; font-size: 15px; }
+.relu-g .cutnote { font-style: italic; font-size: 15px; fill: var(--ink); }
+.relu-g .val   { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.relu-g .note, .relu-g .val, .relu-g .cutnote { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.relu-g .cd    { font: 500 13px var(--mono); fill: var(--ink); }
+.relu-g .cdbar { fill: var(--terracotta); }
+
+/* Figure 2: one input */
+.line-g       { cursor: default; }
+.line-g .axis { stroke: var(--edge); stroke-width: 1; }
+.line-g .cutl { stroke-width: 1.2; }
+.line-g .comp { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.line-g .f    { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.line-g text  { font: 13px var(--serif); fill: var(--ink-soft); font-variant-numeric: lining-nums; }
+.line-g .note { font-style: italic; font-size: 15px; }
+.line-g .cd   { font: 500 13px var(--mono); fill: var(--ink); }
+
+/* Figure 7: the ceiling chart */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 10px; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--ink-soft); }
+.key { display: inline-block; position: relative; width: 22px; height: 10px; margin-right: 8px; vertical-align: -1px; }
+.key::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: var(--k); }
+.key::after  { content: ""; position: absolute; left: 6px; top: 0; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
+.k-bound { --k: var(--terracotta); }
+.k-bound::after { background: var(--terracotta); }
+.k-pat { --k: var(--teal); }
+.k-pat::after { background: var(--paper); border: 2px solid var(--teal); }
+.k-act::before { display: none; }
+.k-act::after { background: var(--ink); }
+
+.chart { cursor: pointer; }
+.chart .grid { stroke: var(--stone); stroke-width: 1; }
+.chart .tick { fill: var(--ink-soft); font: 13px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.chart .tick.cur { fill: var(--ink); font-weight: 600; }
+.chart .axis, .chart .lab { fill: var(--ink-soft); font: italic 13px var(--serif); }
+.chart .curl { stroke: var(--edge); stroke-width: 1; }
+.chart .bound, .chart .pat { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .bound { stroke: var(--terracotta); }
+.chart .pat   { stroke: var(--teal); }
+.chart .bdot  { fill: var(--terracotta); stroke: var(--paper); stroke-width: 2; }
+.chart .pring { fill: var(--paper); stroke: var(--teal); stroke-width: 2; }
+.chart .adot  { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.chart .val   { fill: var(--ink); font: 600 13px var(--serif); font-variant-numeric: lining-nums; }
+.chart .val, .chart .lab { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.chart .xh    { stroke: var(--ink-soft); stroke-width: 1; }
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: left .12s var(--ease-out), top .12s var(--ease-out);
+}
+.tip p { margin: 0; display: flex; align-items: center; gap: 8px; }
+.tip strong { font-weight: 600; font-variant-numeric: lining-nums; min-width: 2.6em; text-align: right; }
+.tip .head { color: var(--ink-soft); font-style: italic; }
+.tip .lk { width: 14px; height: 2px; background: var(--k); }
+
+/* Collapsible notes under figure 7: the numbers, and the references */
+.numbers { display: inline-block; vertical-align: top; margin: var(--gap-numbers) 28px 0 0; font-size: var(--fs-small); }
+.numbers[open] { display: block; }
+.numbers summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  min-height: var(--summary-h);
+  display: flex;
+  align-items: center;
+  width: max-content;
+  transition: color .2s;
+}
+.numbers summary:hover { color: var(--ink); }
+.numbers table { border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; margin-bottom: 8px; }
+.numbers th, .numbers td { padding: 4px 14px; text-align: right; border-bottom: 1px solid var(--stone); }
+.numbers th { font-weight: 500; color: var(--ink-soft); }
+.refs p { margin: 0 0 8px; max-width: 70ch; color: var(--ink-soft); font-size: 14px; line-height: 1.45; }
+
+@media (max-width: 600px) {
+  .views, .views.wide, .views.net3, .views.net2, .views.netsculpt, .views.netline { grid-template-columns: minmax(0, 1fr); }
+  .fig.netfig, .views.netline .fig.netfig { aspect-ratio: 2 / 1; }
+  .fig { max-height: none; }
+}

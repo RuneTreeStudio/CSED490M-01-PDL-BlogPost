@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Tokens
+   VOICE: a patient geometry primer; one idea, one exercise per page
+   IDEA: a small printed book; each page an exercise with its plate beside it
+   PICTURE: the square cut by lines, and the sheet those lines bend
+   COLOUR and TYPE: warm paper and ink; terracotta, teal, ochre name the lines;
+                    Newsreader, mono only for on-off codes
+   LAYOUT: one continuous scroll; each section a screen tall, text left, plate
+           right, rising in with a stagger as it enters view
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Paper and ink */
+  --paper:       light-dark(#FAF7F2, #211F1B);
+  --paper-deep:  light-dark(#F3EDE2, #2A2723);
+  --stone:       light-dark(#E4DDD0, #3A362F);
+  --edge:        light-dark(#C9C0AE, #57514A);
+  --ink:         light-dark(#1C1B18, #EDE6D8);
+  --ink-soft:    light-dark(#5C584F, #B3AB9C);
+  --on-ink:      light-dark(#FAF7F2, #211F1B);
+
+  /* The three named lines */
+  --terracotta:  light-dark(#C85A32, #E07A52);
+  --teal:        light-dark(#3D6B66, #3DAD9F);
+  --ochre:       light-dark(#D4943A, #E3AA55);
+  --accent-fill: light-dark(#B04A25, #E07A52);
+  --on-accent:   light-dark(#FFFFFF, #211F1B);
+
+  /* Piece tints: from "no neuron on" to "every neuron on" */
+  --tint0:       light-dark(#F6F1E7, #2B2824);
+  --tint1:       light-dark(#DDB08D, #6A4733);
+  --lift0:       light-dark(#F2EADC, #5E574D);
+  --lift1:       light-dark(#CF9A73, #B5774F);
+
+  /* Type */
+  --serif: Newsreader, Georgia, 'Times New Roman', serif;
+  --mono:  'JetBrains Mono', ui-monospace, monospace;
+  --fs-body: 18px;
+  --lh-body: 1.6;
+  --fs-h1:   clamp(48px, 7vw, 84px);
+  --fs-h2:   clamp(34px, 3.4vw, 46px);
+  --fs-sub:  clamp(22px, 2.2vw, 28px);
+  --fs-small: 15px;
+
+  /* Rhythm */
+  --spread-py:     clamp(20px, 4vh, 48px);
+  --spread-px:     clamp(20px, 4vw, 64px);
+  --gap-h2:        22px;
+  --gap-p:         14px;
+  --gap-lede:      20px;
+  --gap-toc:       18px;
+  --toc-h:         40px;
+  --toc-py:        6px;
+  --gap-task:      20px;
+  --gap-controls:  16px;
+  --controls-gap:  12px 16px;
+  --reply-min:     3.2em;
+  --gap-cap:       16px;
+  --gap-numbers:   8px;
+  --summary-h:     44px;
+  --indent:        23px;
+
+  /* Motion */
+  --ease-out:    cubic-bezier(.2, .75, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark]  { color-scheme: dark; }
+
+/* Wide but short screens: tighten everything so a section still fits one screen */
+@media (min-width: 1101px) and (max-height: 860px) {
+  :root {
+    --fs-body: 17px;
+    --lh-body: 1.55;
+    --fs-h1: clamp(44px, 5.4vw, 64px);
+    --fs-h2: 36px;
+    --fs-sub: 22px;
+    --spread-py: 14px;
+    --gap-h2: 14px;
+    --gap-p: 10px;
+    --gap-lede: 14px;
+    --gap-toc: 14px;
+    --toc-h: 36px;
+    --toc-py: 3px;
+    --gap-task: 12px;
+    --gap-controls: 10px;
+    --controls-gap: 8px 14px;
+    --reply-min: 2.6em;
+    --gap-cap: 10px;
+    --gap-numbers: 0px;
+    --summary-h: 34px;
+  }
+}
+
+/* One column: headings and tasks sit close to what follows */
+@media (max-width: 1100px) {
+  :root {
+    --gap-h2: 0px;
+    --gap-task: 0px;
+    --gap-lede: 0px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root { --fs-body: 17px; }
+}

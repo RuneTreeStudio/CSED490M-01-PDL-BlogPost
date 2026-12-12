@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Base: reset, page type, and the small inline pieces of mathematics
+   ========================================================================== */
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--fs-body) / var(--lh-body) var(--serif);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: color-mix(in srgb, var(--terracotta) 24%, transparent); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h1:focus, h2:focus { outline: none; }
+
+/* Headings */
+h1, h2 {
+  font-weight: 400;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: var(--fs-h1); line-height: 1; }
+h2 { font-size: var(--fs-h2); line-height: 1.05; margin-bottom: var(--gap-h2); }
+
+.sub {
+  font-style: italic;
+  font-size: var(--fs-sub);
+  line-height: 1.25;
+  color: var(--ink-soft);
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+
+/* Inline mathematics */
+.m { white-space: nowrap; }
+.f { display: inline-block; }
+sub, sup { font-size: .68em; line-height: 0; }
+
+/* A short swatch naming a line's colour */
+.sw {
+  display: inline-block;
+  width: 1.1em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+  vertical-align: .32em;
+  margin-right: .28em;
+}
+
+/* On-off codes: each digit underlined in its neuron's colour */
+.code {
+  font: 500 .78em/1 var(--mono);
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.code b {
+  font-weight: 500;
+  text-decoration: underline 2px var(--c, transparent);
+  text-underline-offset: .3em;
+}
+
+/* Binomial coefficients */
+.binom { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1; }
+.binom::before, .binom::after { font-size: 1.5em; font-weight: 300; line-height: .8; }
+.binom::before { content: "("; }
+.binom::after  { content: ")"; }
+.binom span {
+  display: inline-flex;
+  flex-direction: column;
+  font-size: .7em;
+  line-height: 1.02;
+  text-align: center;
+  padding: 0 .06em;
+}
+
+/* Marker highlight: a soft ochre stroke behind a word (drawn in by motion.css) */
+.marker {
+  background: none;
+  color: inherit;
+  padding: 0 .12em;
+  margin: 0 -.04em;
+  background-image: linear-gradient(100deg,
+    color-mix(in srgb, var(--ochre) 0%,  transparent) 0%,
+    color-mix(in srgb, var(--ochre) 55%, transparent) 4%,
+    color-mix(in srgb, var(--ochre) 42%, transparent) 96%,
+    color-mix(in srgb, var(--ochre) 0%,  transparent) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% .9em;
+  background-position: 0 88%;
+  border-radius: .2em .5em .3em .45em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

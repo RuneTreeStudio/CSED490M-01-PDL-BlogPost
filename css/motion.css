@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Motion: each section builds in with a staggered rise as it enters view
+   (from below when scrolling down, from above when scrolling back up).
+   Everything here is switched off for readers who ask for reduced motion.
+   ========================================================================== */
+
+/* Hidden only once the script is running, so the text never vanishes without it */
+.js .page:not(.in-view) .spread > * { opacity: 0; }
+
+.page.in-view .spread > * {
+  --rise: rise-next;
+  animation: var(--rise) .62s var(--ease-out) both;
+}
+.page.in-view.from-above .spread > * { --rise: rise-prev; }
+
+.page .spread > .head                    { animation-delay: 60ms; }
+.page .spread > .prose, .page .spread > .body { animation-delay: 130ms; }
+.page .spread > .plate                   { animation-delay: 200ms; }
+.page .spread > .act                     { animation-delay: 270ms; }
+
+@keyframes rise-next { from { opacity: 0; transform: translateY(42px); }  to { opacity: 1; transform: none; } }
+@keyframes rise-prev { from { opacity: 0; transform: translateY(-42px); } to { opacity: 1; transform: none; } }
+
+/* The marker stroke draws in, left to right, as its section rises */
+.js .page .marker {
+  background-size: 0 .9em;
+  transition: background-size .7s cubic-bezier(.3, .7, .2, 1) .55s;
+}
+.js .page.in-view .marker { background-size: 100% .9em; }
+
+/* A finished task's dot fills with a small pop */
+.task.done::before { animation: pop .45s var(--ease-spring); }
+@keyframes pop { 50% { transform: translateY(1px) scale(1.45); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page .spread > * { animation: none !important; opacity: 1 !important; }
+  .js .page .marker { transition: none; }
+  .reply, .task::before, .btn, .seg button, .census .c, .tip { transition: none; }
+  .reply { transform: none; }
+  .task.done::before { animation: none; }
+}
