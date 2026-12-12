@@ -10,7 +10,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;   /* light unless the reader picks dark (js/ui/theme.js) */
 
   /* Paper and ink */
   --paper:       light-dark(#FAF7F2, #211F1B);
@@ -67,8 +67,7 @@
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark]  { color-scheme: dark; }
+:root[data-theme=dark] { color-scheme: dark; }
 
 /* Wide but short screens: tighten everything so a section still fits one screen */
 @media (min-width: 1101px) and (max-height: 860px) {

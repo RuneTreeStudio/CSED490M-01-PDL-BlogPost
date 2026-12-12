@@ -6,12 +6,16 @@
 <title>Counting the pieces</title>
 <meta name="claude:search" content="An interactive explainer in seven pages, read like a small book, on how a one-layer ReLU network cuts the plane into flat pieces with straight lines. Readers drag lines across a square, watch a faceted surface lift, find the on-off pattern that has no piece, and compare Zaslavsky's quadratic ceiling with 2^D. Warm paper, serif type, and terracotta, teal and ochre lines; each section rises into view as the reader scrolls down.">
 <meta name="description" content="An interactive explainer on how a one-layer ReLU network cuts the plane into flat pieces with straight lines, and why three lines make seven pieces but never eight.">
-<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211F1B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF7F2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Counting the pieces">
 <meta property="og:description" content="The geometry of ReLU hyperplane slicing">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Light by default; a reader's saved choice applies before the first paint -->
+<script>
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
 
 <!-- Sections are hidden until they rise into view, but only once scripts run.
      If the module never starts (old browser, blocked script), show everything. -->
@@ -57,10 +61,16 @@
 <link rel="modulepreload" href="js/story/state.js">
 <link rel="modulepreload" href="js/story/text.js">
 <link rel="modulepreload" href="js/ui/scroll.js">
+<link rel="modulepreload" href="js/ui/theme.js">
 <link rel="modulepreload" href="js/ui/trail.js">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
+
+<button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
+</button>
 
 <main class="book" id="book">
 

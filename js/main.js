@@ -5,7 +5,7 @@
 //   math/     the geometry engine, starting arrangements, the one-input model
 //   figures/  each figure's drawing and its pointer / keyboard handling
 //   story/    page state, captions and replies, controls, smooth morphs, the cover
-//   ui/       scroll-driven reveal, section tracking, the treasure-map trail
+//   ui/       scroll-driven reveal, section tracking, the treasure-map trail, the theme switch
 
 import { $, $$ } from './lib/dom.js';
 import { resetColors } from './lib/color.js';
@@ -26,6 +26,7 @@ import { playCover, finishCover } from './story/cover.js';
 
 import { watchSections } from './ui/scroll.js';
 import { initTrail } from './ui/trail.js';
+import { initTheme } from './ui/theme.js';
 
 const root = document.documentElement;
 const book = $('#book');
@@ -77,8 +78,8 @@ initTrail(book, pages);
 // Theme, pixel density and fonts: anything that changes how pixels look
 // ---------------------------------------------------------------------------
 const retheme = () => { resetColors(); redrawAll(); };
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 new MutationObserver(retheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+initTheme();
 
 // Moving the window to a screen with a different pixel density
 (function watchDensity() {

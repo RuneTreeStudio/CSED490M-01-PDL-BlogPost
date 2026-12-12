@@ -35,7 +35,7 @@
 @media (prefers-reduced-motion: reduce) {
   .page .spread > * { animation: none !important; opacity: 1 !important; }
   .js .page .marker { transition: none; }
-  .reply, .task::before, .btn, .seg button, .census .c, .tip { transition: none; }
+  .reply, .task::before, .btn, .seg button, .census .c, .tip, .theme svg { transition: none; }
   .reply { transform: none; }
   .task.done::before { animation: none; }
 }

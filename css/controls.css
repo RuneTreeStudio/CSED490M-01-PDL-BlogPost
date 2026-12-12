@@ -131,3 +131,46 @@ input[type=range]:active::-moz-range-thumb { transform: scale(1.15); }
 @media (max-width: 600px) {
   .task, .controls { padding-left: 0; }
 }
+
+/* Light / dark switch, fixed in the corner. Its paper disc keeps it legible
+   when text scrolls beneath it on narrow screens. */
+.theme {
+  position: fixed;
+  z-index: 10;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme:hover { color: var(--ink); }
+.theme svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity .25s, transform .45s var(--ease-out);
+}
+/* Show the mode a click leads to: a moon by day, a sun by night */
+.theme .sun,
+:root[data-theme=dark] .theme .moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
+:root[data-theme=dark] .theme .sun  { opacity: 1; transform: none; }
+/* Without scripts the switch can't work, so don't offer it */
+:root:not(.js) .theme { display: none; }
+/* Narrow screens: headings stop short of the switch */
+@media (max-width: 800px) {
+  .head { padding-right: 40px; }
+}
